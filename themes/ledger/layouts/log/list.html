@@ -19,7 +19,7 @@
       {{- /* The grid shows calendar weeks. A log's calendar week = its log week + params.logWeekOffset
              (2026: Log Week 1 was calendar week 3, so the offset is 2). Calendar weeks before the first
              log and after the last one are marked "not logged". */}}
-      {{- $off := site.Params.logWeekOffset | default 0 }}
+      {{- $off := index (site.Params.logWeekOffset | default dict) (printf "%d" $year) | default 0 }}
       {{- $first := 999 }}{{ $last := 0 }}
       {{- range $thisYear }}{{ $c := add (partial "week-no.html" .) $off }}{{ if lt $c $first }}{{ $first = $c }}{{ end }}{{ if gt $c $last }}{{ $last = $c }}{{ end }}{{ end }}
       <span class="weeks-key"><span><i></i>{{ len $thisYear }} weeks logged</span>{{ if or (gt $first 1) (lt $last 53) }}<span><i class="off"></i>not logged</span>{{ end }}</span>

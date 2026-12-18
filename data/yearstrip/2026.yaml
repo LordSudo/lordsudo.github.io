@@ -1,0 +1,38 @@
+# The year on one strip: what happened in which calendar (ISO) week.
+# Used by {{< year-strip year="2026" >}}. Logged weeks come from the Log section itself.
+months: [1, 5, 9, 14, 18, 23, 27, 31, 36, 40, 44, 49]   # ISO week each month starts in
+lanes:
+  - key: cert
+    label: Certifications
+    items:
+      - { week: 3,  label: "CSEDP, CNSP, CBTP", count: 3 }
+      - { week: 15, label: "eJPT, ICCA", count: 2 }
+      - { week: 26, label: "PNPT" }
+      - { week: 34, label: "CRTA" }
+      - { week: 35, label: "CASA, ACP", count: 2 }
+      - { week: 43, label: "CJCA" }
+      - { week: 44, label: "CPTS" }
+      - { week: 51, label: "eCPPT" }
+  - key: talk
+    label: Talks
+    items:
+      - { week: 8,  label: "HTB Kenya: Mongobleed · HTB Uganda: Labs and Academy 101", count: 2 }
+      - { week: 11, label: "HTB Uganda: The Hacker's Handbook" }
+      - { week: 13, label: "CTFZone: Where Next for CTFs?" }
+      - { week: 19, label: "HTB Zimbabwe: FortySeven-1 · HTB Kenya: NTDS.dit", count: 2 }
+      - { week: 20, label: "HTB Zimbabwe: The Hacker's Notebook · HTB Uganda: CrownJewel 1", count: 2 }
+      - { week: 24, label: "Africa CyberSecurity Congress panel" }
+      - { week: 42, label: "UCC CyberStars training" }
+      - { week: 46, label: "HTB Uganda: A Field Guide to HTB Certifications · OSCKampala: From Passwords to Agents", count: 2 }
+      - { week: 49, label: "HTB Uganda panel: No Shortcuts, Just Shells" }
+  - key: run
+    label: Events run
+    items:
+      - { week: 31, label: "East Africa Intervarsity CTF: quals" }
+      - { week: 33, label: "East Africa Intervarsity CTF: finals" }
+      - { week: 40, to: 44, label: "31 Nights of r00t" }
+  - key: play
+    label: Played
+    items:
+      - { week: 50, label: "HTB Ambassadors World Cup: 4 first bloods · Threat Hunting Labs: 2nd globally", count: 2 }
+totals: { cert: 12, talk: 13, run: 2, play: 2 }

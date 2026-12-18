@@ -488,3 +488,24 @@ html.lb-open { overflow: hidden; }
   .read-left { order: 2; margin-left: auto; font-size: 11.5px; }
   .read-left:not(:empty) + .tools { margin-left: 8px; }
 }
+
+/* Year strip shortcode: one column per calendar week, one lane per kind of thing */
+.ystrip { margin: 8px 0 36px; }
+.ys-scroll { overflow-x: auto; padding-bottom: 6px; }
+.ys-grid { display: grid; grid-template-columns: 116px repeat(53, minmax(9px, 1fr)) 40px; gap: 3px; align-items: center; min-width: 700px; font-family: var(--mono); }
+.ys-lab { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-right: 10px; }
+.ys-m { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); border-left: 1px solid var(--line-strong); padding: 0 0 4px 4px; align-self: end; white-space: nowrap; }
+.ys-tot { font-family: var(--display); font-weight: 900; font-size: 20px; line-height: 1; text-align: right; color: var(--fg); }
+.ys-tot.ys-head { font-family: var(--mono); font-weight: 400; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); align-self: end; padding-bottom: 4px; }
+.ys-tot.k-cert { color: var(--flag); } .ys-tot.k-talk { color: var(--accent); } .ys-tot.k-run { color: var(--ok); }
+.ys-c { height: 22px; border-radius: 3px; background: var(--panel); border: 1px solid var(--line); display: grid; place-items: center; font-size: 10px; font-weight: 600; line-height: 1; color: var(--bg); }
+.ys-c.log { background: var(--ok-wash); border-color: var(--ok-line); }
+.ys-c.off { background: var(--off-wash); border-color: var(--off-line); }
+.ys-c.k-cert { background: var(--flag); border-color: var(--flag); }
+.ys-c.k-talk { background: var(--accent); border-color: var(--accent); }
+.ys-c.k-run { background: var(--ok); border-color: var(--ok); }
+.ys-c.k-post { background: var(--body); border-color: var(--body); }
+.ys-c.k-play { background: transparent; border: 2px solid var(--fg); color: var(--fg); }
+.ys-tot.k-post { color: var(--body); }
+.ys-c.rs { border-radius: 3px 0 0 3px; } .ys-c.rm { border-radius: 0; } .ys-c.re { border-radius: 0 3px 3px 0; }
+.ystrip figcaption { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }

@@ -1,0 +1,49 @@
+{{- /* The year on one strip. Usage: {{< year-strip year="2026" >}}
+       Lanes and weeks come from data/yearstrip/<year>.yaml; the "Logged" lane comes from the Log section
+       (log week + params.logWeekOffset = calendar week). */ -}}
+{{- $year := .Get "year" | default "2026" -}}
+{{- $d := index site.Data.yearstrip $year -}}
+{{- $off := index (site.Params.logWeekOffset | default dict) $year | default 0 -}}
+{{- $logged := slice -}}
+{{- with site.GetPage "/log" -}}{{- range .RegularPages -}}{{- if eq (printf "%d" .Date.Year) $year -}}{{- $logged = $logged | append (add (partial "week-no.html" .) $off) -}}{{- end -}}{{- end -}}{{- end -}}
+{{- $first := 99 -}}{{- $last := 0 -}}{{- range $logged -}}{{- if lt . $first -}}{{- $first = . -}}{{- end -}}{{- if gt . $last -}}{{- $last = . -}}{{- end -}}{{- end -}}
+{{- $me := .Page -}}
+{{- $pw := dict -}}{{- $pc := 0 -}}
+{{- with site.GetPage "/posts" -}}{{- range .RegularPages -}}{{- if and (eq (printf "%d" .Date.Year) $year) (ne .RelPermalink $me.RelPermalink) -}}
+  {{- $wd := int .Date.Weekday -}}{{- if eq $wd 0 -}}{{- $wd = 7 -}}{{- end -}}{{- $iso := div (add (sub .Date.YearDay $wd) 10) 7 -}}{{- if lt $iso 1 -}}{{- $iso = 1 -}}{{- end -}}{{- if gt $iso 53 -}}{{- $iso = 53 -}}{{- end -}}{{- $k := printf "%d" $iso -}}
+  {{- $pw = merge $pw (dict $k ((index $pw $k | default slice) | append .Title)) -}}{{- $pc = add $pc 1 -}}
+{{- end -}}{{- end -}}{{- end -}}
+{{- $mn := slice "Jan" "Feb" "Mar" "Apr" "May" "Jun" "Jul" "Aug" "Sep" "Oct" "Nov" "Dec" -}}
+<figure class="ystrip">
+  <div class="ys-scroll">
+    <div class="ys-grid">
+      <span class="ys-lab"></span>
+      {{- range $i, $w := $d.months }}<span class="ys-m" style="grid-column: {{ add $w 1 }} / span 4">{{ index $mn $i }}</span>{{ end }}
+      <span class="ys-tot ys-head" style="grid-column: 55">Total</span>
+
+      <span class="ys-lab">Logged</span>
+      {{- range seq 53 }}{{ $w := . }}
+      {{- if in $logged $w }}<span class="ys-c log" title="Week {{ $w }} · logged"></span>
+      {{- else if or (lt $w $first) (gt $w $last) }}<span class="ys-c off" title="Week {{ $w }} · not logged"></span>
+      {{- else }}<span class="ys-c" title="Week {{ $w }}"></span>{{ end }}
+      {{- end }}
+      <span class="ys-tot">{{ len $logged }}</span>
+
+      {{- range $d.lanes }}{{ $lane := . }}
+      <span class="ys-lab">{{ .label }}</span>
+      {{- range seq 53 }}{{ $w := . }}{{ $hit := false }}{{ $span := "" }}
+        {{- range $lane.items }}{{ $to := .to | default .week }}{{ if and (ge $w .week) (le $w $to) }}{{ $hit = . }}{{ if .to }}{{ if eq $w .week }}{{ $span = "s" }}{{ else if eq $w $to }}{{ $span = "e" }}{{ else }}{{ $span = "m" }}{{ end }}{{ end }}{{ end }}{{ end }}
+        {{- with $hit }}<span class="ys-c k-{{ $lane.key }}{{ with $span }} r{{ . }}{{ end }}" title="Week {{ $w }} · {{ .label }}">{{ $cnt := index . "count" | default 1 }}{{ if and (gt (int $cnt) 1) (eq $span "") }}{{ $cnt }}{{ end }}</span>
+        {{- else }}<span class="ys-c" title="Week {{ $w }}"></span>{{ end }}
+      {{- end }}
+      <span class="ys-tot k-{{ .key }}">{{ index $d.totals .key }}</span>
+      {{- if eq .key "talk" }}
+      <span class="ys-lab">Posts</span>
+      {{- range seq 53 }}{{ $w := . }}{{ with index $pw (printf "%d" $w) }}<span class="ys-c k-post" title="Week {{ $w }} · {{ delimit . " · " }}">{{ if gt (len .) 1 }}{{ len . }}{{ end }}</span>{{ else }}<span class="ys-c" title="Week {{ $w }}"></span>{{ end }}{{ end }}
+      <span class="ys-tot k-post">{{ $pc }}</span>
+      {{- end }}
+      {{- end }}
+    </div>
+  </div>
+  <figcaption>{{ $year }}, one column per week. Numbers inside a square mean more than one that week. Hover a square for details.</figcaption>
+</figure>

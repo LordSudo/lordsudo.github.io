@@ -16,15 +16,21 @@
   <section class="weeks" aria-labelledby="weeks-h">
     <div class="weeks-head">
       <h2 class="label" id="weeks-h">{{ $year }}, week by week</h2>
-      <span class="weeks-key"><i></i>{{ len $thisYear }} of 53 weeks logged</span>
+      {{- /* The grid shows calendar weeks. A log's calendar week = its log week + params.logWeekOffset
+             (2026: Log Week 1 was calendar week 3, so the offset is 2). Calendar weeks before the first
+             log and after the last one are marked "not logged". */}}
+      {{- $off := site.Params.logWeekOffset | default 0 }}
+      {{- $first := 999 }}{{ $last := 0 }}
+      {{- range $thisYear }}{{ $c := add (partial "week-no.html" .) $off }}{{ if lt $c $first }}{{ $first = $c }}{{ end }}{{ if gt $c $last }}{{ $last = $c }}{{ end }}{{ end }}
+      <span class="weeks-key"><span><i></i>{{ len $thisYear }} weeks logged</span>{{ if or (gt $first 1) (lt $last 53) }}<span><i class="off"></i>not logged</span>{{ end }}</span>
     </div>
     <div class="week-grid">
       {{- range seq 53 }}
       {{- $w := . }}
       {{- $hit := false }}
-      {{- range $thisYear }}{{ if and (not $hit) (eq (partial "week-no.html" .) $w) }}{{ $hit = . }}{{ end }}{{ end }}
-      {{- with $hit }}<a class="wk here" href="{{ .RelPermalink }}" aria-label="Week {{ $w }}">{{ $w }}</a>
-      {{- else }}<span class="wk" aria-label="Week {{ $w }}, no entry">{{ $w }}</span>{{ end }}
+      {{- range $thisYear }}{{ if and (not $hit) (eq (add (partial "week-no.html" .) $off) $w) }}{{ $hit = . }}{{ end }}{{ end }}
+      {{- with $hit }}<a class="wk here" href="{{ .RelPermalink }}" aria-label="Calendar week {{ $w }}, log week {{ partial "week-no.html" . }}" title="Calendar week {{ $w }} · Log week {{ partial "week-no.html" . }}">{{ $w }}</a>
+      {{- else }}{{ if or (lt $w $first) (gt $w $last) }}<span class="wk off" aria-label="Calendar week {{ $w }}, not logged" title="Calendar week {{ $w }} · not logged">{{ $w }}</span>{{ else }}<span class="wk" aria-label="Calendar week {{ $w }}, no entry">{{ $w }}</span>{{ end }}{{ end }}
       {{- end }}
     </div>
   </section>

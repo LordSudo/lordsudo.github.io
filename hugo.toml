@@ -9,6 +9,7 @@ googleAnalytics = "G-PKHW8DHTY4"
   description = "Records kept beyond the threshold"
   disableFingerprinting = true  
   author = "Lord Sudo"
+  logWeekOffset = 2   # Log Week 1 of 2026 was calendar week 3
   favicon = "/favicon/logo-transparent/favicon.ico"
   heroTitleLine1 = "Lord Sudo"
   tagline = "Decrypting the labyrinth"

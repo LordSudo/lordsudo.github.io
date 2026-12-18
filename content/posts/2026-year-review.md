@@ -30,7 +30,7 @@ This is what's in them.
 
 ## Certifications
 
-![The twelve certifications of 2026](https://gist.github.com/user-attachments/assets/689ceb18-d5cf-4ece-aae8-0c60abdfd05c)
+![The twelve certifications of 2026](https://gist.github.com/user-attachments/assets/f3501f20-ed16-440d-9b52-4792f3ae39f8)
 
 Twelve sounds like a lot, and some of them were. Others were a voucher I'd forgotten about and an afternoon.
 

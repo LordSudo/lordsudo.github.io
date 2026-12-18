@@ -302,7 +302,8 @@ a.pg-n:hover { border-color: var(--accent-line); background: var(--accent-wash);
 .prose blockquote > :last-child { margin-bottom: 0; }
 .prose hr { margin: 48px 0; border: 0; border-top: 1px solid var(--line-strong); }
 .prose img { display: block; margin: 0 auto 24px; border-radius: 6px; border: 1px solid var(--line); }
-.prose table { display: block; width: 100%; max-width: 100%; overflow-x: auto; margin: 0 0 28px; border-collapse: collapse; border: 1px solid var(--line); border-radius: 6px; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+.prose .table-wrap { width: 100%; overflow-x: auto; margin: 0 0 28px; border: 1px solid var(--line); border-radius: 6px; }
+.prose table { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: 14px; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { padding: 11px 16px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 .prose th { font-weight: 500; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
 .prose tr:last-child td { border-bottom: 0; }
